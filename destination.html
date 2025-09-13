@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/Space-favicon-32x32.png">
+
+  <script src="script.js" defer></script>
+  <title>Space Tourism</title>
+
+</head>
+<body class="destination-html page">
+  
+    <nav>
+      <div class="nav-container">
+        <img src="assets/shared/logo.svg" alt="logo" class="logo">
+        
+        <button id="open-sidebar-button" onclick="openSidebar()"><img src="assets/shared/icon-hamburger.svg" alt="open menu button"></button>
+        
+        <div class="line"></div>
+        
+        <ul id="navElements">
+          <li><button id="close-sidebar-button" onclick="closeSidebar()"><img src="assets/shared/icon-close.svg" alt="close button"></button></li>
+          <li><a href="index.html"><span>00</span> Home</a></li>
+          <li class="active-page"><a href="destination.html"><span>01</span> Destination</a></li>
+          <li><a href="Crew/crew-commander.html"><span>02</span> Crew</a></li>
+          <li><a href="Technology/technology-vehicle.html"><span>03</span> Technology</a></li>
+        </ul>
+
+        <div class="layout" onclick="closeSidebar()"></div>
+      </div>
+    </nav>
+
+    <main>
+        <section class="destination-container Wrapper">
+            <div class="destination-content">
+                <h4 class="preset-6"><span>01</span> Pick your destination</h4>
+                
+                <div class="planets">
+                   <picture>
+                    <source id="planetImg" srcset="assets/destination/image-moon.webp" type="image/webp">
+                    <img id="imgFallback" src="assets/destination/image-moon.png" alt="planet">
+                   </picture>
+
+                  <div class="planets-intro">
+
+                    <div class="planets-btn">
+                      <button onclick="Destination(0)" class="preset-8 active-slide">Moon</button>
+                      <button onclick="Destination(1)" class="preset-8">Mars</button>
+                      <button onclick="Destination(2)" class="preset-8">Europa</button>
+                      <button onclick="Destination(3)" class="preset-8">Titan</button>
+                    </div>
+  
+                    <div class="planets-text">
+                      <h1 id="headerText" class="preset-1">Moon</h1>
+                      <p id="planetsDesc" class="preset-9">See our planet as you’ve never seen it before. A perfect relaxing trip away to help 
+                        regain perspective and come back refreshed. While you’re there, take in some history 
+                        by visiting the Luna 2 and Apollo 11 landing sites.</p>
+                    </div>
+                     
+                    <div class="details">
+                        <div class="distance">
+                          <p class="preset-9">Avg. distance</p>
+                          <h3 id="planetDistance" class="preset-6">384,400 km</h3>
+                        </div>
+                            
+                        <div class="travel">
+                          <p class="preset-9">Est. travel time</p>
+                          <h3 id="planetDuration" class="preset-6">3 days</h3>
+                        </div>
+                      </div>
+                  </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>
