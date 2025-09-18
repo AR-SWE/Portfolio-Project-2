@@ -3,6 +3,7 @@ const links = document.querySelectorAll("nav a")
 const circle = document.querySelector(".circle");
 const exploreBtn = document.getElementById("explore");
 const planetsBtn = document.querySelectorAll(".planets-btn button");
+const crewBtn = document.querySelectorAll(".crew-btn button");
 
 const data = {
   "destinations": [
@@ -149,4 +150,19 @@ function Destination(index){
     document.getElementById("imgFallback").src = destinations[index].images.png;
     document.getElementById("planetDistance").textContent = destinations[index].distance;
     document.getElementById("planetDuration").textContent = destinations[index].travel;
+}
+
+function Crew(index){
+    const crew = data.crew;
+
+    crewBtn.forEach(button => {
+        button.classList.remove("active-slide");
+    });
+    crewBtn[index].classList.add("active-slide");
+    
+    document.getElementById("role").textContent = crew[index].role;
+    document.getElementById("crewName").textContent = crew[index].name;
+    document.getElementById("crewBio").textContent = crew[index].bio;
+    document.getElementById("crewImg").srcset = crew[index].images.webp;
+    document.getElementById("crewFallbackImg").src = crew[index].images.png;
 }
