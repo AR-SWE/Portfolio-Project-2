@@ -4,6 +4,7 @@ const circle = document.querySelector(".circle");
 const exploreBtn = document.getElementById("explore");
 const planetsBtn = document.querySelectorAll(".planets-btn button");
 const crewBtn = document.querySelectorAll(".crew-btn button");
+const techBtn = document.querySelectorAll(".tech-btn button");
 
 const data = {
   "destinations": [
@@ -135,7 +136,6 @@ if(exploreBtn && circle){
     });
 }
 
-
 function Destination(index){
     const destinations = data.destinations;
 
@@ -165,4 +165,19 @@ function Crew(index){
     document.getElementById("crewBio").textContent = crew[index].bio;
     document.getElementById("crewImg").srcset = crew[index].images.webp;
     document.getElementById("crewFallbackImg").src = crew[index].images.png;
+}
+
+function Technology(index){
+  const technology = data.technology;
+
+  techBtn.forEach(button => {
+      button.classList.remove("active-slide");
+  });
+  techBtn[index].classList.add("active-slide");
+    
+  document.getElementById("techpotraitImg").srcset = technology[index].images.portrait;
+  document.getElementById("techlandscapeImg").srcset = technology[index].images.landscape;
+  document.getElementById("techImg").src = technology[index].images.portrait;
+  document.getElementById("craftName").textContent = technology[index].name;
+  document.getElementById("craftDescription").textContent = technology[index].description;
 }

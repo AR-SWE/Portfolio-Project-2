@@ -33,8 +33,30 @@
     </nav>
 
     <main>
-        <section class="technology-container Wrapper">
+        <section class="technology-container">
             
+              <h4 class="preset-6"><span>03</span>Space launch 101</h4>
+                <picture>
+                  <source media="(min-width: 1025px)" srcset="assets/technology/image-launch-vehicle-portrait.jpg" id="techpotraitImg" type="image/jpg"/>
+                  <source media="(min-width: 700px)" srcset="assets/technology/image-launch-vehicle-landscape.jpg" id="techlandscapeImg" type="image/jpg"/>
+                  <img src="assets/technology/image-launch-vehicle-portrait.jpg" alt="spacecraft" id="techImg"/>
+                </picture>
+
+                <div class="tech-btn">
+                  <button onclick="Technology(0)" class="preset-4 active-slide">1</button>
+                  <button onclick="Technology(1)" class="preset-4">2</button>
+                  <button onclick="Technology(2)" class="preset-4">3</button>
+                </div>
+  
+                <div class="text">
+                  <h3 class="preset-4">The terminology...</h3>
+                  <h2 class="preset-3" id="craftName">Launch vehicle</h2>
+                  <p class="preset-9" id="craftDescription">A launch vehicle or carrier rocket is a rocket-propelled vehicle used to carry a 
+                    payload from Earth's surface to space, usually to Earth orbit or beyond. Our 
+                    WEB-X carrier rocket is the most powerful in operation. Standing 150 metres tall, 
+                    it's quite an awe-inspiring sight on the launch pad!</p>
+                </div>
+           
         </section>
     </main>
 
