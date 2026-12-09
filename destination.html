@@ -6,16 +6,13 @@
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/Space-favicon-32x32.png">
 
-  <link rel="preload" as="image" href="assets/destination/background-destination-desktop.jpg">
-  <link rel="preload" as="image" href="assets/destination/background-destination-mobile.jpg">
-  <link rel="preload" as="image" href="assets/destination/background-destination-tablet.jpg">
+  <link rel="preload" as="image" href="assets/destination/background-destination-mobile.jpg" media="(width < 700px)">
+  <link rel="preload" as="image" href="assets/destination/background-destination-tablet.jpg" media="(700px <= width < 1025px)">
+  <link rel="preload" as="image" href="assets/destination/background-destination-desktop.jpg" media="(width >= 1025px)">
 
-  <link rel="preload" as="image" href="assets/destination/image-mars.webp"></link>
-  <link rel="preload" as="image" href="assets/destination/image-mars.png"></link>
-  <link rel="preload" as="image" href="assets/destination/image-europa.webp"></link>
-  <link rel="preload" as="image" href="assets/destination/image-europa.png"></link>
-  <link rel="preload" as="image" href="assets/destination/image-titan.webp"></link>
-  <link rel="preload" as="image" href="assets/destination/image-titan.png"></link>
+  <link rel="preload" as="image" href="assets/destination/image-mars.webp" type="image/webp">
+  <link rel="preload" as="image" href="assets/destination/image-europa.webp" type="image/webp">
+  <link rel="preload" as="image" href="assets/destination/image-titan.webp" type="image/webp">
 
   <script src="script.js" defer></script>
   <title>Space Tourism</title>
@@ -25,14 +22,14 @@
   
     <nav>
       <div class="nav-container">
-        <a href="index.html" class="logo-link"><img src="assets/shared/logo.svg" alt="logo" class="logo"></a>
+        <a href="index.html" class="logo-link"><img src="assets/shared/logo.svg" alt="Space Tourism home" class="logo"></a>
         
-        <button id="open-sidebar-button" onclick="openSidebar()"><img src="assets/shared/icon-hamburger.svg" alt="open menu button"></button>
+        <button id="open-sidebar-button" onclick="openSidebar()" aria-controls="navElements" aria-expanded="false"><img src="assets/shared/icon-hamburger.svg" alt="Open menu"></button>
         
         <div class="line"></div>
         
         <ul id="navElements">
-          <li><button id="close-sidebar-button" onclick="closeSidebar()"><img src="assets/shared/icon-close.svg" alt="close button"></button></li>
+          <li><button id="close-sidebar-button" onclick="closeSidebar()"><img src="assets/shared/icon-close.svg" alt="Close menu"></button></li>
           <li><a href="index.html"><span>00</span> Home</a></li>
           <li class="active-page"><a href="destination.html"><span>01</span> Destination</a></li>
           <li><a href="crew.html"><span>02</span> Crew</a></li>
@@ -46,25 +43,25 @@
     <main>
         <section class="destination-container Wrapper">
             <div class="destination-content">
-                <h4 class="preset-6"><span>01</span> Pick your destination</h4>
+                <h1 class="preset-6 page-heading"><span>01</span> Pick your destination</h1>
                 
                 <div class="planets">
                    <picture>
                     <source id="planetImg" srcset="assets/destination/image-moon.webp" type="image/webp">
-                    <img id="imgFallback" src="assets/destination/image-moon.png" alt="planet">
+                    <img id="imgFallback" src="assets/destination/image-moon.png" alt="Moon">
                    </picture>
 
                   <div class="planets-intro">
 
                     <div class="planets-btn">
-                      <button onclick="Destination(0)" class="preset-8 active-slide">Moon</button>
-                      <button onclick="Destination(1)" class="preset-8">Mars</button>
-                      <button onclick="Destination(2)" class="preset-8">Europa</button>
-                      <button onclick="Destination(3)" class="preset-8">Titan</button>
+                      <button onclick="Destination(0)" class="preset-8 active-slide" aria-pressed="true">Moon</button>
+                      <button onclick="Destination(1)" class="preset-8" aria-pressed="false">Mars</button>
+                      <button onclick="Destination(2)" class="preset-8" aria-pressed="false">Europa</button>
+                      <button onclick="Destination(3)" class="preset-8" aria-pressed="false">Titan</button>
                     </div>
   
                     <div class="planets-text">
-                      <h1 id="headerText" class="preset-1">Moon</h1>
+                      <h2 id="headerText" class="preset-1">Moon</h2>
                       <p id="planetsDesc" class="preset-9">See our planet as you’ve never seen it before. A perfect relaxing trip away to help 
                         regain perspective and come back refreshed. While you’re there, take in some history 
                         by visiting the Luna 2 and Apollo 11 landing sites.</p>

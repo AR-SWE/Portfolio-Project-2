@@ -5,7 +5,7 @@
   font-family: 'Bellefair';
   font-style: normal;
   font-weight: 400;
-  src: url('/fonts/bellefair-v14-latin-regular.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  src: url('fonts/bellefair-v14-latin-regular.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
 
 /* barlow-condensed-regular - latin */
@@ -14,7 +14,7 @@
   font-family: 'Barlow Condensed';
   font-style: normal;
   font-weight: 400;
-  src: url('/fonts/barlow-condensed-v12-latin-regular.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  src: url('fonts/barlow-condensed-v12-latin-regular.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
 
 /* barlow-regular - latin */
@@ -23,7 +23,7 @@
   font-family: 'Barlow';
   font-style: normal;
   font-weight: 400;
-  src: url('/fonts/barlow-v12-latin-regular.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  src: url('fonts/barlow-v12-latin-regular.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
 }
 
@@ -53,7 +53,6 @@
         color: var(--color-white);
         font-family: 'Bellefair', Arial, Helvetica, sans-serif;
         font-weight: 300;
-        font-weight: 300;
 
         @media(min-width: calc(700 / 16 * 1rem)){
            font-size: 144px;
@@ -79,7 +78,7 @@
 
     .preset-3{
         font-size: 24px;
-        line-height: 36%;
+        line-height: 1.15;
         text-transform: uppercase;
         color: var(--color-white);
         font-family: 'Bellefair', Arial, Helvetica, sans-serif;
@@ -96,7 +95,7 @@
 
     .preset-4{
         font-size: 18px;
-        line-height: 36%;
+        line-height: 1.15;
         text-transform: uppercase;
         color: var(--color-white);
         font-family: 'Bellefair', Arial, Helvetica, sans-serif;
@@ -113,7 +112,7 @@
 
     .preset-5{
         font-size: 20px;
-        line-height: 33%;
+        line-height: 1.2;
         letter-spacing: 4px;
         text-transform: uppercase;
         color: var(--color-blue-300);
@@ -131,7 +130,7 @@
 
     .preset-6{
         font-size: 16px;
-        line-height: 32%;
+        line-height: 1.2;
         text-transform: uppercase;
         color: var(--color-white);
         font-family: 'Bellefair', Arial, Helvetica, sans-serif;
@@ -148,7 +147,7 @@
 
     .preset-7{
         font-size: 14px;
-        line-height: 16%;
+        line-height: 1.2;
         letter-spacing: 2px;
         text-transform: uppercase;
         color: var(--color-white);
@@ -166,7 +165,7 @@
 
     .preset-8{
         font-size: 14px;
-        line-height: 19%;
+        line-height: 1.2;
         letter-spacing: 2px;
         text-transform: uppercase;
         color: var(--color-white);
@@ -227,7 +226,6 @@
 
     a, button{
         -webkit-tap-highlight-color: transparent;
-        -webkit-focus-ring-color: transparent;
     }
     
     img{
@@ -370,11 +368,14 @@
                 z-index: 10;
                 width: 68%;
                 background-color: hsla(0, 0%, 100%, 0.06);
-                transition: right 300ms ease-in-out;
+                visibility: hidden;
+                transition: right 300ms ease-in-out, visibility 0s linear 300ms;
             }
 
             .show{
                 right: 0;
+                visibility: visible;
+                transition: right 300ms ease-in-out, visibility 0s;
             }
 
             .full-nav{
@@ -513,7 +514,7 @@
            color: var(--color-blue-900);
         }
 
-        h3{
+        .subtitle{
            color: var(--color-blue-300);
            font-family: 'Barlow Condensed', Arial, Helvetica, sans-serif;
            letter-spacing: 2px;
@@ -596,12 +597,12 @@
         display: grid;
         grid-template-rows: auto 1fr;
 
-        h4{
+        .page-heading{
             text-align: center;
             font-family: 'Barlow Condensed', Arial, Helvetica, sans-serif;
         }
 
-        h4 span{
+        .page-heading span{
             color: hsla(0, 0%, 100%, 0.6);
             margin-inline-end: 10px;
         }
@@ -648,12 +649,12 @@
         }
 
         .planets-text{
-            height: 215px;
+            min-height: 215px;
             margin-block-start: 24px;
             text-align: center;
         }
 
-        h1{
+        h2{
             font-size: 56px;
             line-height: 110%;
             margin-block-end: 16px;
@@ -688,7 +689,7 @@
                 grid-template-rows: auto 1fr;
             }
             
-            h4{
+            .page-heading{
                 text-align: start;
                 font-size: 20px;
             }
@@ -720,7 +721,7 @@
                 align-self: center;
             }
 
-            h1{
+            h2{
                 font-size: 80px;
             }
 
@@ -768,7 +769,7 @@
                 border-bottom: 2px solid var(--color-white-50);
             }
 
-            h1{
+            h2{
                 font-size: 96px;
             }
 
@@ -799,13 +800,13 @@
         display: grid;
         grid-template-rows: 19px 1fr;
 
-        h4{
+        .page-heading{
             text-align: center;
             font-family: 'Barlow Condensed', Arial, Helvetica, sans-serif;
             align-self: center;
         }
 
-        h4 span{
+        .page-heading span{
             color: hsla(0, 0%, 100%, 0.6);
             margin-inline-end: 10px;
         }
@@ -825,7 +826,7 @@
             margin-block-end: 32px;
         }
 
-        h3{
+        .role{
             color: var(--color-white-50);
             margin-block-end: 22px;
         }
@@ -834,10 +835,10 @@
             margin-block-end: 24px;
         }
         
-        p{
+        .bio{
             max-width: 39ch;
             margin-bottom: 40px;
-            height: 155px;
+            min-height: 155px;
         }
 
         button{
@@ -870,12 +871,12 @@
 
 
         @media(min-width: calc(700 / 16 * 1rem)){
-            h4{
+            .page-heading{
                 text-align: start;
                 font-size: 20px;
             }
 
-            h3{
+            .role{
                 margin-block-start: 24px;
             }
 
@@ -883,9 +884,9 @@
                 margin-block: 40px;
             }
 
-            p{
+            .bio{
                 max-width: 60ch;
-                height: 115px;
+                min-height: 115px;
                 margin-inline: auto;
             }
 
@@ -917,7 +918,7 @@
             }
 
             .text{
-                height: 425px;
+                min-height: 425px;
                 text-align: start;
             }
 
@@ -926,7 +927,7 @@
                 margin-block-start: 25px;
             }
 
-            p{
+            .bio{
                 margin-inline: unset;
             }
 
@@ -966,14 +967,14 @@
         display: grid;
         height: 95%;
         
-        h4{
+        .page-heading{
             text-align: center;
             font-family: 'Barlow Condensed', Arial, Helvetica, sans-serif;
             align-self: center;
             margin-block-end: 24px;
         }
 
-        h4 span{
+        .page-heading span{
             color: var(--color-white-06);
             margin-inline-end: 10px;
         }
@@ -1013,23 +1014,23 @@
             margin-inline: 6.5%;
             display: flex;
             flex-direction: column;
-            height: 210px;
+            min-height: 210px;
             justify-content: space-between;
         }
 
-        h3{
+        .terminology{
             color: var(--color-white-50);
         }
 
-        p{
-            height: 135px;
+        .tech-description{
+            min-height: 135px;
         }
 
 
         @media(min-width: calc(700 / 16 * 1rem)){
             margin-block-start: 40px;
 
-            h4{
+            .page-heading{
                 text-align: start;
                 font-size: 20px;
                 margin-inline-start: 6.5%;
@@ -1047,7 +1048,7 @@
 
             .text{
                 margin-block-start: 15px;
-                height: 280px;
+                min-height: 280px;
                 justify-content: start;
             }
 
@@ -1056,7 +1057,7 @@
                 margin-block-end: 45px;
             }
 
-            p{
+            .tech-description{
                 max-width: 58ch;
                 margin-inline: auto;
             }
@@ -1074,16 +1075,19 @@
             align-items: center;
             height: min(800px, 79vh);
 
-            h4{
+            .page-heading{
                 grid-area: h4;
             }
 
-            img{
+            picture{
                 grid-area: image;
+                justify-self: end;
+            }
+
+            img{
                 height: min(600px, 68.5vh);
                 width: min(608px, 69.5vh);
                 margin-block-start: unset;
-                justify-self: flex-end;
             }
 
             .tech-btn{
@@ -1103,7 +1107,7 @@
                 grid-area: text;
             }
 
-            h2, h3{
+            h2, .terminology{
                 line-height: 1;
             }
 

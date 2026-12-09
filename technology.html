@@ -6,14 +6,14 @@
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/Space-favicon-32x32.png">
   
-  <link rel="preload" as="image" href="assets/technology/background-technology-desktop.jpg">
-  <link rel="preload" as="image" href="assets/technology/background-technology-mobile.jpg">
-  <link rel="preload" as="image" href="assets/technology/background-technology-tablet.jpg">
-  
-  <link rel="preload" as="image" href="assets/technology/image-spaceport-landscape.jpg"></link>
-  <link rel="preload" as="image" href="assets/technology/image-spaceport-portrait.jpg"></link>
-  <link rel="preload" as="image" href="assets/technology/image-space-capsule-landscape.jpg"></link>
-  <link rel="preload" as="image" href="assets/technology/image-space-capsule-portrait.jpg"></link>
+  <link rel="preload" as="image" href="assets/technology/background-technology-mobile.jpg" media="(width < 700px)">
+  <link rel="preload" as="image" href="assets/technology/background-technology-tablet.jpg" media="(700px <= width < 1025px)">
+  <link rel="preload" as="image" href="assets/technology/background-technology-desktop.jpg" media="(width >= 1025px)">
+
+  <link rel="preload" as="image" href="assets/technology/image-spaceport-landscape.jpg" media="(width < 1025px)">
+  <link rel="preload" as="image" href="assets/technology/image-space-capsule-landscape.jpg" media="(width < 1025px)">
+  <link rel="preload" as="image" href="assets/technology/image-spaceport-portrait.jpg" media="(width >= 1025px)">
+  <link rel="preload" as="image" href="assets/technology/image-space-capsule-portrait.jpg" media="(width >= 1025px)">
 
   <script src="script.js" defer></script>
   <title>Space Tourism</title>
@@ -23,14 +23,14 @@
   
     <nav>
       <div class="nav-container">
-        <a href="index.html" class="logo-link"><img src="assets/shared/logo.svg" alt="logo" class="logo"></a>
+        <a href="index.html" class="logo-link"><img src="assets/shared/logo.svg" alt="Space Tourism home" class="logo"></a>
         
-        <button id="open-sidebar-button" onclick="openSidebar()"><img src="assets/shared/icon-hamburger.svg" alt="open menu button"></button>
+        <button id="open-sidebar-button" onclick="openSidebar()" aria-controls="navElements" aria-expanded="false"><img src="assets/shared/icon-hamburger.svg" alt="Open menu"></button>
         
         <div class="line"></div>
         
         <ul id="navElements">
-          <li><button id="close-sidebar-button" onclick="closeSidebar()"><img src="assets/shared/icon-close.svg" alt="close button"></button></li>
+          <li><button id="close-sidebar-button" onclick="closeSidebar()"><img src="assets/shared/icon-close.svg" alt="Close menu"></button></li>
           <li><a href="index.html"><span>00</span> Home</a></li>
           <li><a href="destination.html"><span>01</span> Destination</a></li>
           <li><a href="crew.html"><span>02</span> Crew</a></li>
@@ -44,23 +44,22 @@
     <main>
         <section class="technology-container">
             
-              <h4 class="preset-6"><span>03</span>Space launch 101</h4>
+              <h1 class="preset-6 page-heading"><span>03</span> Space launch 101</h1>
                 <picture>
-                  <source media="(min-width: 1025px)" srcset="assets/technology/image-launch-vehicle-portrait.jpg" id="techpotraitImg" type="image/jpg"/>
-                  <source media="(min-width: 700px)" srcset="assets/technology/image-launch-vehicle-landscape.jpg" id="techlandscapeImg" type="image/jpg"/>
-                  <img src="assets/technology/image-launch-vehicle-portrait.jpg" alt="spacecraft" id="techImg"/>
+                  <source media="(min-width: 1025px)" srcset="assets/technology/image-launch-vehicle-portrait.jpg" id="techPortraitImg" type="image/jpeg">
+                  <img src="assets/technology/image-launch-vehicle-landscape.jpg" alt="Launch vehicle" id="techImg">
                 </picture>
 
                 <div class="tech-btn">
-                  <button onclick="Technology(0)" class="preset-4 active-slide">1</button>
-                  <button onclick="Technology(1)" class="preset-4">2</button>
-                  <button onclick="Technology(2)" class="preset-4">3</button>
+                  <button onclick="Technology(0)" class="preset-4 active-slide" aria-label="Launch vehicle" aria-pressed="true">1</button>
+                  <button onclick="Technology(1)" class="preset-4" aria-label="Spaceport" aria-pressed="false">2</button>
+                  <button onclick="Technology(2)" class="preset-4" aria-label="Space capsule" aria-pressed="false">3</button>
                 </div>
   
                 <div class="text">
-                  <h3 class="preset-4">The terminology...</h3>
+                  <p class="preset-4 terminology">The terminology...</p>
                   <h2 class="preset-3" id="craftName">Launch vehicle</h2>
-                  <p class="preset-9" id="craftDescription">A launch vehicle or carrier rocket is a rocket-propelled vehicle used to carry a 
+                  <p class="preset-9 tech-description" id="craftDescription">A launch vehicle or carrier rocket is a rocket-propelled vehicle used to carry a 
                     payload from Earth's surface to space, usually to Earth orbit or beyond. Our 
                     WEB-X carrier rocket is the most powerful in operation. Standing 150 metres tall, 
                     it's quite an awe-inspiring sight on the launch pad!</p>

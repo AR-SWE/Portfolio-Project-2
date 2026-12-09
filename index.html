@@ -6,9 +6,9 @@
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/Space-favicon-32x32.png">
   
-  <link rel="preload" as="image" href="assets/home/background-home-desktop.jpg">  
-  <link rel="preload" as="image" href="assets/home/background-home-mobile.jpg">  
-  <link rel="preload" as="image" href="assets/home/background-home-tablet.jpg">  
+  <link rel="preload" as="image" href="assets/home/background-home-mobile.jpg" media="(width < 700px)">
+  <link rel="preload" as="image" href="assets/home/background-home-tablet.jpg" media="(700px <= width < 1025px)">
+  <link rel="preload" as="image" href="assets/home/background-home-desktop.jpg" media="(width >= 1025px)">
 
   <script src="script.js" defer></script>
   <title>Space Tourism</title>
@@ -17,14 +17,14 @@
 <body class="home page">
     <nav>
       <div class="nav-container">
-        <a href="index.html" class="logo-link"><img src="assets/shared/logo.svg" alt="logo" class="logo"></a>
+        <a href="index.html" class="logo-link"><img src="assets/shared/logo.svg" alt="Space Tourism home" class="logo"></a>
         
-        <button id="open-sidebar-button" onclick="openSidebar()"><img src="assets/shared/icon-hamburger.svg" alt="open menu button"></button>
+        <button id="open-sidebar-button" onclick="openSidebar()" aria-controls="navElements" aria-expanded="false"><img src="assets/shared/icon-hamburger.svg" alt="Open menu"></button>
         
         <div class="line"></div>
         
         <ul id="navElements">
-          <li><button id="close-sidebar-button" onclick="closeSidebar()"><img src="assets/shared/icon-close.svg" alt="close button"></button></li>
+          <li><button id="close-sidebar-button" onclick="closeSidebar()"><img src="assets/shared/icon-close.svg" alt="Close menu"></button></li>
           <li class="active-page"><a href="index.html"><span>00</span> Home</a></li>
           <li><a href="destination.html"><span>01</span> Destination</a></li>
           <li><a href="crew.html"><span>02</span> Crew</a></li>
@@ -42,7 +42,7 @@
          
           <div class="title">
 
-            <h3 class="preset-6">So, you want to travel to</h3>
+            <p class="preset-6 subtitle">So, you want to travel to</p>
    
             <h1 class="preset-1">Space</h1>
    

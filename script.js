@@ -1,5 +1,5 @@
 const navbar = document.getElementById("navElements");
-const links = document.querySelectorAll("nav a")
+const links = document.querySelectorAll("nav a");
 const circle = document.querySelector(".circle");
 const exploreBtn = document.getElementById("explore");
 const planetsBtn = document.querySelectorAll(".planets-btn button");
@@ -75,7 +75,7 @@ const data = {
         "webp": "./assets/crew/image-victor-glover.webp"
       },
       "role": "Pilot",
-      "bio": "Pilot on the first operational flight of the SpaceX Crew Dragon to the International Space Station. Glover is a commander in the U.S. Navy where he pilots an F/A-18.He was a crew member of Expedition 64, and served as a station systems flight engineer."
+      "bio": "Pilot on the first operational flight of the SpaceX Crew Dragon to the International Space Station. Glover is a commander in the U.S. Navy where he pilots an F/A-18. He was a crew member of Expedition 64, and served as a station systems flight engineer."
     },
     {
       "name": "Anousheh Ansari",
@@ -115,69 +115,77 @@ const data = {
   ]
 };
 
+const openSidebarBtn = document.getElementById("open-sidebar-button");
+const closeSidebarBtn = document.getElementById("close-sidebar-button");
+
 function openSidebar(){
     navbar.classList.add("show");
+    openSidebarBtn.setAttribute("aria-expanded", "true");
+    closeSidebarBtn.focus();
 }
 
 function closeSidebar(){
+    if(!navbar.classList.contains("show")) return;
     navbar.classList.remove("show");
+    openSidebarBtn.setAttribute("aria-expanded", "false");
+    openSidebarBtn.focus();
 }
 
-links.forEach(link => link.addEventListener("click", () => { 
-    closeSidebar()
-}));
+links.forEach(link => link.addEventListener("click", closeSidebar));
+
+document.addEventListener("keydown", event => {
+    if(event.key === "Escape") closeSidebar();
+});
 
 if(exploreBtn && circle){
-    exploreBtn.addEventListener("mouseover", () => {
-        circle.classList.add("circle-active");
-    });
-    exploreBtn.addEventListener("mouseout", () => {
-        circle.classList.remove("circle-active");
+    const glowOn = () => circle.classList.add("circle-active");
+    const glowOff = () => circle.classList.remove("circle-active");
+    exploreBtn.addEventListener("mouseover", glowOn);
+    exploreBtn.addEventListener("mouseout", glowOff);
+    exploreBtn.addEventListener("focus", glowOn);
+    exploreBtn.addEventListener("blur", glowOff);
+}
+
+function setActiveButton(buttons, index){
+    buttons.forEach((button, i) => {
+        const isActive = i === index;
+        button.classList.toggle("active-slide", isActive);
+        button.setAttribute("aria-pressed", isActive);
     });
 }
 
 function Destination(index){
-    const destinations = data.destinations;
+    const destination = data.destinations[index];
+    setActiveButton(planetsBtn, index);
 
-    planetsBtn.forEach(button => {
-        button.classList.remove("active-slide");
-    });
-    planetsBtn[index].classList.add("active-slide");
-    
-    document.getElementById("headerText").textContent = destinations[index].name;
-    document.getElementById("planetsDesc").textContent = destinations[index].description;
-    document.getElementById("planetImg").srcset = destinations[index].images.webp;
-    document.getElementById("imgFallback").src = destinations[index].images.png;
-    document.getElementById("planetDistance").textContent = destinations[index].distance;
-    document.getElementById("planetDuration").textContent = destinations[index].travel;
+    document.getElementById("headerText").textContent = destination.name;
+    document.getElementById("planetsDesc").textContent = destination.description;
+    document.getElementById("planetImg").srcset = destination.images.webp;
+    document.getElementById("imgFallback").src = destination.images.png;
+    document.getElementById("imgFallback").alt = destination.name;
+    document.getElementById("planetDistance").textContent = destination.distance;
+    document.getElementById("planetDuration").textContent = destination.travel;
 }
 
 function Crew(index){
-    const crew = data.crew;
+    const member = data.crew[index];
+    setActiveButton(crewBtn, index);
 
-    crewBtn.forEach(button => {
-        button.classList.remove("active-slide");
-    });
-    crewBtn[index].classList.add("active-slide");
-    
-    document.getElementById("role").textContent = crew[index].role;
-    document.getElementById("crewName").textContent = crew[index].name;
-    document.getElementById("crewBio").textContent = crew[index].bio;
-    document.getElementById("crewImg").srcset = crew[index].images.webp;
-    document.getElementById("crewFallbackImg").src = crew[index].images.png;
+    document.getElementById("role").textContent = member.role;
+    document.getElementById("crewName").textContent = member.name;
+    document.getElementById("crewBio").textContent = member.bio;
+    document.getElementById("crewImg").srcset = member.images.webp;
+    document.getElementById("crewFallbackImg").src = member.images.png;
+    document.getElementById("crewFallbackImg").alt = member.name;
 }
 
 function Technology(index){
-  const technology = data.technology;
+    const tech = data.technology[index];
+    setActiveButton(techBtn, index);
 
-  techBtn.forEach(button => {
-      button.classList.remove("active-slide");
-  });
-  techBtn[index].classList.add("active-slide");
-    
-  document.getElementById("techpotraitImg").srcset = technology[index].images.portrait;
-  document.getElementById("techlandscapeImg").srcset = technology[index].images.landscape;
-  document.getElementById("techImg").src = technology[index].images.portrait;
-  document.getElementById("craftName").textContent = technology[index].name;
-  document.getElementById("craftDescription").textContent = technology[index].description;
+    document.getElementById("techPortraitImg").srcset = tech.images.portrait;
+    document.getElementById("techImg").src = tech.images.landscape;
+    document.getElementById("techImg").alt = tech.name;
+    document.getElementById("craftName").textContent = tech.name;
+    document.getElementById("craftDescription").textContent = tech.description;
 }
